@@ -1,0 +1,72 @@
+if (typeof pBrand === 'undefined') {
+	var pType = '';
+	var pBrand = '';
+	var pModel = '';
+	var pYear = '';
+	var pCc = '';
+	var pAbs ='';
+}
+$(function () {
+		$('#vType').change(function() {
+			$('#vBrand').html('<option value="">'+loading+' data...</option>');
+			$.getJSON('/getVehicle/' + $(this).val(), function(data) {
+				var o = '<option value="">Brand</option>';
+				for (var i = 0; i < data.length; i++) {
+					var sel = (pBrand == data[i].pBrand) ? 'selected' : '';
+					o += '<option value="' + data[i].idVBrand + '" id="' + data[i].pBrand + '" '+sel+'>' + data[i].brand + '</option>';
+				} 
+				$('#vBrand').html(o);
+				if (pBrand!='') $('#vBrand').trigger('change');
+			});
+		});
+	if (pType != '') $('#vType').trigger('change');
+	
+		$('#vBrand').change(function() {
+			$('#vModel').html('<option value="">'+loading+' data...</option>');
+			$.getJSON('/getVehicle/' + $('#vType').val() + '/' + $(this).val(), function(data) {
+				var o = '<option value="">Model</option>';
+				for (var i = 0; i < data.length; i++) {
+					var sel = (pModel == data[i].pModel) ? 'selected' : '';
+					o += '<option value="' + data[i].idVModel + '" id="' + data[i].pModel + '" '+sel+'>' + data[i].model + '</option>';
+				}
+				$('#vModel').html(o);
+				if (pModel!='') $('#vModel').trigger('change');
+			});
+		});
+		$('#vModel').change(function() {
+			$('#vYear').html('<option value="">'+loading+' data...</option>');
+			$.getJSON('/getVehicle/' + $('#vType').val() + '/' + $('#vBrand').val() + '/' + $(this).val(), function(data) {
+				var o = '<option value="">Year</option>';
+				for (var i = 0; i < data.length; i++) {
+					var sel = (pYear == data[i].pYear) ? 'selected' : '';
+					o += '<option value="' + data[i].idVYear + '" id="' + data[i].pYear + '" '+sel+'>' + data[i].year + '</option>';
+				}
+				$('#vYear').html(o);
+				if (pYear!='') $('#vYear').trigger('change');
+			});
+		});
+		$('#vYear').change(function() {
+			$('#vCc').html('<option value="">'+loading+' data...</option>');
+			$.getJSON('/getVehicle/' + $('#vType').val() + '/' + $('#vBrand').val() + '/' + $('#vModel').val() + '/' + $(this).val(), function(data) {
+				var o = '<option value="">CC</option>';
+				for (var i = 0; i < data.length; i++) {
+					var sel = (pCc == data[i].pCc) ? 'selected' : '';
+					o += '<option value="' + data[i].idVCc + '" id="' + data[i].pCc + '" '+sel+'>' + data[i].cc + '</option>';
+				}
+				$('#vCc').html(o);
+				if (pCc!='') $('#vCc').trigger('change');
+			});
+		});
+		$('#vCc').change(function() {
+			$('#vAbs').html('<option value="">'+loading+' data...</option>');
+			$.getJSON('/getVehicle/' + $('#vType').val() + '/' + $('#vBrand').val() + '/' + $('#vModel').val() + '/' + $('#vYear').val() + '/' + $(this).val(), function(data) {
+				var o = '<option value="">Brake System</option>';
+				for (var i = 0; i < data.length; i++) {
+					var sel = (pAbs == data[i].pAbs) ? 'selected' : '';
+					o += '<option value="' + data[i].idVAbs + '" id="' + data[i].pAbs + '" '+sel+'>' + data[i].abs + '</option>';
+				}
+				$('#vAbs').html(o);
+			});
+		});
+	
+  });

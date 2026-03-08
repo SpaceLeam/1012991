@@ -1,0 +1,448 @@
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:og="http://ogp.me/ns#" xmlns:fb="http://www.facebook.com/2008/fbml">
+
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Tutorial Setting ECU RPD Tingkat Dasar (Untuk Mekanik)</title>
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="distribution" content="global" />
+<meta name="robots" content="index, follow" />
+<meta name="rating" content="general" />
+<meta name='copyright' content='TDR-HPZ.com - All Rights Reserved' />
+<meta name="keywords" content="tdr, hpz, high performance zone, tdr racing, mitra2000, part racing, solusi motor, bore up, tune up, power, handling, style, maintenance">
+<meta property="og:site_name" content="TDR-HPZ.com" />
+<meta property="og:title" content="Tutorial Setting ECU RPD Tingkat Dasar (Untuk Mekanik)" />
+<meta property="og:url" content="https://tdr-hpz.com/stories/tutorial-setting-ecu-rpd-tingkat-dasar--untuk-mekanik-" />
+  <meta property="og:image" content="https://img.youtube.com/vi/uPDxhY-50qE/sddefault.jpg" />
+  <meta name="description" content="Keperluan tuning tingkat lanjutan (advance) pada motor-motor dapat dibantu oleh ECU Standalone seperti yang dibahas pada video ini. Pada video ini kami menunjukkan penyetelan tingkat dasar untuk ECM (Engine Control&#8230;" />
+  <meta property="og:description" content="Keperluan tuning tingkat lanjutan (advance) pada motor-motor dapat dibantu oleh ECU Standalone seperti yang dibahas pada video ini. Pada video ini kami menunjukkan penyetelan tingkat dasar untuk ECM (Engine Control&#8230;" />
+  <link rel="icon" type="image/png" sizes="96x96" href="https://cdn.tdr-hpz.com/images/favicon/favicon-96x96.png">
+  <link rel="icon" type="image/svg+xml" href="https://cdn.tdr-hpz.com/images/favicon/favicon.svg">
+  <link rel="shortcut icon" type="image/x-icon" href="https://cdn.tdr-hpz.com/images/favicon/favicon.ico">
+  <link rel="apple-touch-icon" sizes="180x180" href="https://cdn.tdr-hpz.com/images/favicon/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="TDR-HPZ">
+  <link rel="manifest" href="https://cdn.tdr-hpz.com/images/favicon/site.webmanifest">
+  <link rel="stylesheet" type="text/css" href="../assets/css/css.css%3Fv=1......css">
+  <link rel="stylesheet" href="../assets/css/bootstrap.css%3Fv=1.........css">
+  <link rel="stylesheet" href="../assets/css/fonts.css%3Fv=1...css">
+  <link rel="stylesheet" href="../assets/css/style.css%3Fv=1.0.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <script src="../assets/js/core.min.js"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-D81C6LCYZ7"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'G-D81C6LCYZ7');
+
+    $(function() {
+      $('.rd-nav-link').on('click', function(e) {
+        e.preventDefault();
+        $('body').css({
+          'transform': 'scale(0.1)',
+          'opacity': '0',
+          'transition': 'transform 0.6s ease-in-out, opacity 0.6s ease-in-out'
+        });
+        setTimeout(() => {
+          window.location.href = $(this).attr('href');
+        }, 600);
+      });
+
+    });
+  </script>
+      <style>
+      #toolbarContainer {
+        display: none;
+      }
+    </style>
+    <style>
+    .page-header {
+      background-position: center;
+      background-size: cover;
+    }
+
+    .rd-nav-item .active {
+      font-weight: bold;
+      color: red;
+    }
+
+    @media (max-width: 768px) {
+      .page-header .hTitle {
+        padding: 450px 30px 50px;
+        text-shadow: 1px 1px 3px #000;
+      }
+
+      .page-header .hTitle h3 {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .page-header .hTitle {
+        padding: 450px 30px 200px;
+        text-shadow: 1px 1px 3px #000;
+      }
+
+      .page-header .hTitle h3 {
+        font-size: 3rem;
+      }
+    }
+
+    .promo-announcement {
+      position: fixed;
+      top: 67px;
+      width: 100%;
+      padding: 10px 60px 10px 20px;
+      font-size: 14px;
+      color: #fff;
+      background: transparent;
+      transition: background 0.3s ease, backdrop-filter 0.3s ease;
+      z-index: 99;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .promo-announcement.scrolled {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .promo-announcement .close-announcement {
+      position: absolute;
+      right: 20px;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body class="">
+  <div class="preloader loaded">
+    <div class="preloader-body">
+      <div class="cssload-container">
+        <div class="cssload-speeding-wheel"></div>
+      </div>
+    </div>
+  </div>
+  <div class="page animated" style="animation-duration: 500ms;">
+    <!-- Header-->
+    <header>
+      <!--RD Navbar-->
+      <div class="rd-navbar-wrap rd-navbar-wrap-absolute" style="height: 67.9062px;z-index:100">
+        <nav class="rd-navbar novi-bg rd-navbar-original rd-navbar-static" data-layout="rd-navbar-static" data-sm-layout="rd-navbar-static" data-md-layout="rd-navbar-static" data-md-device-layout="rd-navbar-static" data-lg-layout="rd-navbar-static" data-lg-device-layout="rd-navbar-static" data-xl-layout="rd-navbar-static" data-xl-device-layout="rd-navbar-static" data-lg-stick-up-offset="46px" data-xl-stick-up-offset="46px" data-xxl-stick-up-offset="46px" data-lg-stick-up="true" data-xl-stick-up="true" data-xxl-stick-up="true">
+          <div class="rd-navbar-main-outer">
+            <div class="rd-navbar-main">
+              <div class="rd-navbar-panel">
+                <button class="rd-navbar-toggle toggle-original" data-rd-navbar-toggle=".rd-navbar-nav-wrap"><span></span></button>
+                <div class="rd-navbar-brand">
+                  <a class="brand" href="../lang/id.html"><img src="../assets/img/hpz-logo-white.png%3F" alt="" height="32"></a>
+                </div>
+                <a class="rd-nav-loc" href="../locations.html"><span class="fa fa-map-marker mr-1"></span></a>
+              </div>
+              <div class="rd-navbar-main-element">
+                <div class="rd-navbar-nav-wrap">
+                  <ul class="rd-navbar-nav">
+                    <li class="rd-nav-item active"><a class="rd-nav-link" href="../lang/id.html">Home</a>
+                    </li>
+                    <li class="rd-nav-item"><a class=" rd-nav-link" href="index.html">Stories</a></li>
+                    <li class="rd-nav-item "><a class="rd-nav-link transition-link" href="https://store.tdr-hpz.com">Store</a></li>
+                    <li class="rd-nav-item"><a class=" rd-nav-link" href="../vehicles/ts_bravo.html">Vehicles</a></li>
+                    <li class="rd-nav-item""><a class=" rd-nav-link" href="../consultation.html">Consultation</a></li>
+                    <li class="rd-nav-item"><a class=" rd-nav-link" href="../locations.html">Locations</a></li>
+                    <li class="rd-nav-item"><a class=" rd-nav-link" href="../contact_us.html">Contact Us</a></li>
+                    <li class="rd-nav-item " d-none"><a class="rd-nav-link iconCart" href="tutorial-setting-ecu-rpd-tingkat-dasar--untuk-mekanik-.html#"><span class=""><i class="fa fa-shopping-cart"></i> 0</span></a></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+        </nav>
+        <!-- Sticky Promo Bar -->
+        <div class="promo-announcement d-none d-md-flex" id="promoAnnouncement" style="margin-top: 1.3rem;">
+          <p>
+            Gratis Ongkir dan Cashback Koin hanya di            <a href="https://store.tdr-hpz.com/" target="_blank"><b class="text-white">store.tdr-hpz.com</b></a>
+          </p>
+          <button class="close-announcement" aria-label="Close">&times;</button>
+        </div>
+      </div>
+    </header>
+
+    <script>
+      $(document).ready(function() {
+        const $promo = $('#promoAnnouncement');
+        const $closeBtn = $('.close-announcement');
+
+        $(window).on('scroll', function() {
+          if ($(window).scrollTop() > 60) {
+            $promo.addClass('scrolled');
+          } else {
+            $promo.removeClass('scrolled');
+          }
+        });
+
+        $closeBtn.on('click', function() {
+          $promo.remove();
+        });
+      });
+    </script><style>
+	.cards-wrapper {
+		display: flex;
+		justify-content: center;
+	}
+
+	.carousel-inner {
+		padding: 1em;
+	}
+
+	.carousel-control-prev,
+	.carousel-control-next {
+		background-color: #e1e1e1;
+		width: 5vh;
+		height: 5vh;
+		border-radius: 50%;
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.yt em {
+		top: calc(50% - 75px)
+	}
+
+	@media (max-width: 768px) {
+		iframe {
+			width: 95% !important;
+			height: 210px !important;
+		}
+	}
+</style>
+	<section class="page-header page-header-modern bg-color-light-scale-1 " style="background-image:url(https://img.youtube.com/vi/uPDxhY-50qE/hqdefault.jpg);">
+		<div style="backdrop-filter: blur(10px);">
+			<div class="container p-5">
+				<div class="row ">
+					<div class="col-md-2"></div>
+					<div class="col-md-8  order-2 text-center pt-5 pb-5">
+						<iframe width="100%" height="410" src="https://www.youtube.com/embed/uPDxhY-50qE?rel=0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; " allowfullscreen></iframe>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+<section class="pb-4 bg-white text-dark shadow-sm position-relative">
+	<div class="container pb-5 pt-5">
+		<div class="row">
+			<div class="col-lg-12 order-lg-1">
+				<b><a href='index.html'></a></b>
+				<h3 class="text-dark d-block">Tutorial Setting ECU RPD Tingkat Dasar (Untuk Mekanik)</h3>
+				<div class="mt-4">Keperluan tuning tingkat lanjutan (advance) pada motor-motor dapat dibantu oleh ECU Standalone seperti yang dibahas pada video ini. Pada video ini kami menunjukkan penyetelan tingkat dasar untuk ECM (Engine Control Module) dari RPD untuk Nmax non-ABS, tersedia juga untuk varian Nmax ABS. Video ini menunjukkan fitur-fiturdasar seperti Injection Volumetric Efficiency, Ignition Timing, Idling setting dan ada beberapa fitur dasar yang diperlukan untuk settingan awal.</div>
+
+				<div class="mt-5 mb-5">
+					<span style="vertical-align:top">Share:</span>
+					<ul class="social-share">
+						<div class="a2a_kit a2a_kit_size_32 a2a_default_style" align="center">
+							<a class="a2a_button_facebook"></a>
+							<a class="a2a_button_twitter"></a>
+							<a class="a2a_button_whatsapp"></a>
+							<a class="a2a_button_wechat"></a>
+							<a class="a2a_button_line"></a>
+							<a class="a2a_button_telegram"></a>
+							<a class="a2a_dd" href="https://www.addtoany.com/share"></a>
+						</div>
+						<script async src="https://static.addtoany.com/menu/page.js"></script>
+					</ul>
+				</div>
+
+							</div>
+		</div>
+	</div>
+</section>
+
+
+
+<section class="yt bgGray text-dark">
+  <div class="container pb-5 pt-5">
+    <div class="row">
+      <div class="col-lg-12 order-lg-1">
+        <h3 class="text-center">Konten Lainnya</h3>
+        <div class="row pb-3 pl-3">
+          <div class='col-md-4 px-0 pt-2 pr-2 d-flex align-items-stretch'><div class='card border-0 shadow'><a class='thumb' href='jangan-nekat--akibatnya-fatal-kalau-4-hal-ini-belum-dicek-sebelum-perjalanan-jauh---mudik.html'><span></span><img src='https://img.youtube.com/vi/RSimJ-OK5Zc/hqdefault.jpg'/></a><div class='card-body'><b><a href='index.html'></a></b><h6><a href='jangan-nekat--akibatnya-fatal-kalau-4-hal-ini-belum-dicek-sebelum-perjalanan-jauh---mudik.html'>JANGAN NEKAT! Akibatnya Fatal Kalau 4 Hal Ini Belum Dicek Sebelum Perjalanan Jauh / Mudik</a></h6><p class='mt-2'><small class='text-muted'>Video | 06 March 2026 </small></p></div></div></div><div class='col-md-4 px-0 pt-2 pr-2 d-flex align-items-stretch'><div class='card border-0 shadow'><a class='thumb' href='pit-line-walk-motogp-thailand.html'><span></span><img src='https://img.youtube.com/vi/HsW1XpJXHAw/hqdefault.jpg'/></a><div class='card-body'><b><a href='index.html'></a></b><h6><a href='pit-line-walk-motogp-thailand.html'>Pit Line Walk MotoGP Thailand</a></h6><p class='mt-2'><small class='text-muted'>Video | 28 February 2026 </small></p></div></div></div><div class='col-md-4 px-0 pt-2 pr-2 d-flex align-items-stretch'><div class='card border-0 shadow'><a class='thumb' href='motogp-thailand---tdr-expo.html'><span></span><img src='https://img.youtube.com/vi/viiUmfP52So/hqdefault.jpg'/></a><div class='card-body'><b><a href='index.html'></a></b><h6><a href='motogp-thailand---tdr-expo.html'>MotoGP Thailand - TDR expo</a></h6><p class='mt-2'><small class='text-muted'>Video | 28 February 2026 </small></p></div></div></div>        </div>
+        <center>
+          <a href="index.html" class="btn bg-none px-4 py-3 mt-5" style="border: 2px solid #333">
+            <h6><i class="fa fa-tv mr-2"></i> Lihat semua</h6>
+          </a>
+        </center>
+      </div>
+    </div>
+  </div>
+</section><a href="https://api.whatsapp.com/send?phone=+6281319702000&text=Hi, Saya ingin bertanya tentang informasi produk TDR." target="_blank" class="wa"><img src="../assets/img/wa.png" width="60px" alt=""></a>
+
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Mulish:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<style>
+  #contacts {
+    font-size: 1rem;
+    font-family: "Mulish", serif;
+
+  }
+</style>
+
+<footer class="pb-5 pt-3">
+  <div class="container mt-3 pb-4">
+    <div class="row justify-content-center">
+      <div class="col-lg-3 pt-4">
+        <a href="../lang/id.html"><img src="../assets/img/hpz-logo-white.png%3F" style="height:70px;margin-bottom:10px" alt=""></a>
+        <p>PT. Terra International &copy; 2026 <br>High Performance Zone. <br><span> All rights reserved.</span>
+      </div>
+      <div class="col-lg-9 pt-4">
+        <div class="p-0 w-100">
+          <a href="../lang/en.html" class=" pr-4 text-white">English</a>
+          <a href="../lang/id.html">Bahasa Indonesia</a>
+        </div>
+        <div class="row" style="font-family: Mulish; font-size:15px;">
+          <div id="contacts" class="col-xl-4 col-lg-6 mb-3">
+            <b> Contact Us</b>
+            <ul>
+              <li>Jakarta<a class="button button-sm pull-right" target="_blank" href="https://api.whatsapp.com/send?phone=6287718882000&text=Hai%2C+HPZ+Jakarta%21+Saya+tertarik+dengan+produk+anda.+Dapatkah+anda+membantu+saya+mengenai+"><i class="text-success fa fa-whatsapp"></i> &nbsp; 0877-1888-2000</a>
+              </li>
+              <li>Surabaya<a class="button button-sm pull-right" target="_blank" href="https://api.whatsapp.com/send?phone=6287709232000&text=Hai%2C+HPZ+Jawa+Timur%21+Saya+tertarik+dengan+produk+anda.+Dapatkah+anda+membantu+saya+mengenai+"><i class="text-success fa fa-whatsapp"></i> &nbsp; 0877-0923-2000</a>
+              </li>
+              <li>Bali<a class="button button-sm pull-right" target="_blank" href="https://api.whatsapp.com/send?phone=6287818812000&text=Hai%2C+HPZ+Bali%21+Saya+tertarik+dengan+produk+anda.+Dapatkah+anda+membantu+saya+mengenai+"><i class="text-success fa fa-whatsapp"></i> &nbsp; 0878-1881-2000</a>
+              </li>
+              <li>Lombok<a class="button button-sm pull-right" target="_blank" href="https://api.whatsapp.com/send?phone=6287704752000&text=Hai%2C+HPZ+Lombok%21+Saya+tertarik+dengan+produk+anda.+Dapatkah+anda+membantu+saya+mengenai+"><i class="text-success fa fa-whatsapp"></i> &nbsp; 0877-0475-2000</a>
+              </li>
+              <li>Yogyakarta<a class="button button-sm pull-right" target="_blank" href="https://api.whatsapp.com/send?phone=6281804602000&text=Hai%2C+HPZ+Yogyakarta%21+Saya+tertarik+dengan+produk+anda.+Dapatkah+anda+membantu+saya+mengenai+"><i class="text-success fa fa-whatsapp"></i> &nbsp; 0818-0460-2000</a>
+              </li>
+            </ul>
+          </div>
+          <div class="col-xl-1 d-md-none d-xl-inline-flex"></div>
+          <div class="col-lg-3 mb-4">
+            <b> Follow us</b>
+            <ul>
+              <li><a href="https://www.instagram.com/hpz.tv" target="_blank">Instagram</a></li>
+              <li><a href="https://www.youtube.com/hpztv" target="_blank">Youtube</a></li>
+              <li><a href="https://www.facebook.com/hpztv" target="_blank">Facebook</a></li>
+              <li><a href="https://www.tiktok.com/@hpztv" target="_blank">TikTok</a></li>
+            </ul>
+          </div>
+          <div class="col-xl-1 d-md-none d-xl-inline-flex"></div>
+          <div class="col-lg-3">
+            <b>TDR-HPZ.com</b>
+            <ul>
+              <li><a href="tutorial-setting-ecu-rpd-tingkat-dasar--untuk-mekanik-.html#cookies" target="_blank"><i class="fa fa-cookies"></i>Cookies</a></li>
+              <li><a href="tutorial-setting-ecu-rpd-tingkat-dasar--untuk-mekanik-.html#privacy-policy" target="_blank"><i class="fa fa-law"></i>Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</footer>
+</div>
+<div class="snackbars" id="form-output-global"></div>
+<style>
+  .preloader {
+    background: rgba(255, 255, 255, .6);
+  }
+</style>
+
+
+<script>
+  $(function() {
+
+    $('.navigation .list').click(function() {
+      $('.navigation .list').removeClass('active');
+      $(this).addClass('active');
+    });
+
+    $('.yt a.thumb').hover(function() {
+      $(this).append('<em><i class="fa fa-play"></i></em>');
+      $('em', this).fadeIn();
+    }, function() {
+      $('em', this).fadeOut(function() {
+        $(this).remove();
+      });
+    });
+
+    $('.ct').click(function() {
+      $('.rd-navbar-toggle,.rd-navbar-nav-wrap').removeClass('active');
+      $('html, body').animate({
+        scrollTop: $("#contacts").offset().top
+      }, 1000);
+      $("#contacts").css({
+        'background': 'red',
+        'border-radius': '20px',
+        'margin-top': '20px',
+        'padding-bottom': '20px',
+        'color': '#fff'
+      });
+      $("#contacts a").css({
+        'color': '#fff'
+      });
+      setTimeout(function() {
+        $("#contacts,#contacts a").attr('style', false);
+      }, 1000);
+    });
+
+    $('body').on('click', '.fa-copy', function() {
+      var ini = $(this);
+      var textArea = document.createElement("textarea");
+      textArea.style.position = 'fixed';
+      textArea.style.top = 0;
+      textArea.style.left = 0;
+      textArea.style.width = '2em';
+      textArea.style.height = '2em';
+      textArea.style.padding = 0;
+      textArea.style.border = 'none';
+      textArea.style.outline = 'none';
+      textArea.style.boxShadow = 'none';
+      textArea.style.background = 'transparent';
+      textArea.value = $('#copyValue').text();
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        var successful = document.execCommand('copy');
+        var msg = successful ? 'successful' : 'unsuccessful';
+        ini.after(' <em class="text-success" style="font-size: 12px;"> copied!</em>');
+        setTimeout(function() {
+          $('.text-success').remove();
+        }, 3000);
+      } catch (err) {
+        console.log('Oops, unable to copy');
+      }
+      //document.body.removeChild(textArea);
+    });
+
+    $(document).ajaxStart(function() {
+      $('.preloader').removeClass('loaded');
+    });
+    $(document).ajaxStop(function() {
+      $('.preloader').addClass('loaded');
+    });
+  });
+
+  function permalink(val) {
+    return val.replace(/ /gi, '-');
+  }
+</script>
+
+<script src="../assets/js/script.js%3Fv=1"></script>
+<script src="../assets/js/sweetalert/sweetalert.min.js"></script>
+
+</body>
+
+</html>
